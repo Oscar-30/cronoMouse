@@ -1,11 +1,12 @@
-.fila-zona {
+/* Ajuste de fila-zona para que no fuerce 350px */
+.fila-zona{
+  width: auto;          /* antes tenías 350px fijo */
+  padding: 0;           /* opcional */
+  margin: 0;            /* lo controla el grid */
   display: flex;
   align-items: center;
-  justify-content:center;
-  width: 350px;   /* mismo ancho para todas las filas */
-  margin: 10px;    
-  padding: 0px 20px; /* espacio interno a la izquierda y derecha */
-  gap: 10px; /* espacio entre los elementos */
+  justify-content: center;
+  gap: 10px;
 }
 
 .contador {
@@ -25,8 +26,7 @@
     font-size: 16px;
     border: 2px solid transparent; /* 👈 borde siempre presente */
     border-radius: 10px;
-    cursor: pointer;
-    margin-left: auto;
+    cursor: pointer;    
     box-sizing: border-box; /* 👈 asegura que el tamaño no cambie */
 }
 
@@ -39,3 +39,101 @@
   color: blue;
 }
 
+/* Ocupa espacio pero no se ve */
+.placeholder{
+  visibility: hidden;
+}
+
+button.zona{
+  width: clamp(95px, 18vw, 130px);
+  height: clamp(95px, 18vw, 130px);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: 3px solid #333;
+}
+
+/* Icono más pequeño dentro del botón */
+button.zona img{
+  width: 22px;
+  height: 22px;
+  margin: 0; /* quita margin-right del common si te lo pisa */
+}
+
+/* Contenedor en forma de Y */
+.y-layout{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-areas:
+    "A B"
+    "CENTRO CENTRO"
+    "C C"
+    "VELOCIDAD VELOCIDAD";
+  gap: 14px 24px;
+  align-items: center;
+  justify-items: center;
+  width: min(720px, 100%);
+  margin: 10px auto 0;
+}
+
+.nombre-zona{
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.1;
+  text-align: center;
+}
+
+/* Posiciones */
+.zonaA { grid-area: A; }
+.zonaB { grid-area: B; }
+.zonaCentro { grid-area: CENTRO; }
+.zonaC { grid-area: C; }
+.velocidad { grid-area: VELOCIDAD; }
+
+/* En pantallas pequeñas, vuelve a columna para que no se rompa */
+@media (max-width: 520px){
+
+  /* (mantén tu Y si quieres) */
+  .y-layout{
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "A B"
+      "CENTRO CENTRO"
+      "C C"
+      "VELOCIDAD VELOCIDAD";
+  }
+
+  /* cada fila: botón arriba, contadores abajo */
+  .fila-zona{
+    display: grid;
+    grid-template-columns: 1fr 1fr;   /* 2 contadores abajo */
+    grid-template-areas:
+      "BTN BTN"
+      "C1  C2";
+    gap: 8px;
+    justify-items: center;
+  }
+
+  /* el botón ocupa la fila de arriba */
+  .fila-zona > button.zona{
+    grid-area: BTN;
+  }
+
+  /* primer contador (entradas) abajo-izq */
+  .fila-zona > .contador:not(.repeticion){
+    grid-area: C1;
+  }
+
+  /* segundo contador (repetición) abajo-der */
+  .fila-zona > .contador.repeticion{
+    grid-area: C2;
+  }
+
+  /* el placeholder del centro no hace falta en móvil */
+  .fila-zona > .placeholder{
+    display: none;
+  }
+}
