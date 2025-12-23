@@ -1,0 +1,33 @@
+<svg width="300" height="80" viewBox="0 0 300 80" xmlns="http://www.w3.org/2000/svg" aria-label="CronoMouse Logo">
+  <!-- Definición de estilos -->
+  <style>
+    .text {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-weight: 900;
+      font-size: 42px;
+      fill: #1f2937; /* Gris oscuro casi negro, igual que el texto principal */
+    }
+    .mouse-path {
+      fill: #3b82f6; /* Azul brillante como el primary color */
+    }
+  </style>
+
+  <!-- Icono estilizado de un cronómetro/ratón -->
+  <g transform="translate(10, 15)">
+    <!-- Cuerpo del ratón / Cronómetro -->
+    <path class="mouse-path" d="M25 0 C11.2 0 0 11.2 0 25 C0 38.8 11.2 50 25 50 C38.8 50 50 38.8 50 25 C50 11.2 38.8 0 25 0 Z M25 42 C15.6 42 8 34.4 8 25 C8 15.6 15.6 8 25 8 C34.4 8 42 15.6 42 25 C42 34.4 34.4 42 25 42 Z"/>
+    
+    <!-- Manecillas del reloj (que forman bigotes/nariz abstracta) -->
+    <rect x="23" y="10" width="4" height="15" fill="white" rx="2"/>
+    <rect x="23" y="25" width="15" height="4" fill="white" rx="2"/>
+    
+    <!-- Orejas (botones del crono) -->
+    <path class="mouse-path" d="M10 5 L5 10" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
+    <path class="mouse-path" d="M40 5 L45 10" stroke="#3b82f6" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Texto CronoMouse -->
+  <text x="70" y="55" class="text">
+    Crono<tspan fill="#3b82f6">Mouse</tspan>
+  </text>
+</svg>

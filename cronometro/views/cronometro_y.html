@@ -1,20 +1,25 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../common/style.css">
   <link rel="stylesheet" href="../styles/cronomtro_y.css">
   <title>Cronómetro Y</title>
 </head>
+
 <body>
-    <a href="index.html">
-        <img class="cronoMouse" src="../img/CronoMouse text.png" width="30%">
-    </a>
+  <a href="index.html">
+    <img class="cronoMouse" src="../img/logo.svg" alt="CronoMouse Logo">
+  </a>
   <h1>Cronómetro Laberinto Y</h1>
 
   <!-- Caja de texto para nombre del ratón -->
-  <input type="text" id="nombreRaton" placeholder="Nombre del ratón" style="margin-bottom: 20px; padding: 10px; font-size: 16px; width: 280px;">
+  <input type="text" id="nombreRaton" placeholder="Nombre del ratón">
 
   <div class="prueba">
     <div class="prueba-inputs">
@@ -28,9 +33,7 @@
           </div>
         </div>
       </div>
-
       <span class="sep">:</span>
-
       <div class="stepper">
         <span class="stepper-label">Seg</span>
         <div class="stepper-box">
@@ -54,7 +57,7 @@
     <div class="fila-zona zonaA">
       <span id="contadorEntradasA" class="contador">0</span>
       <button class="zona a" onclick="cambiarZona('A')">
-        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
         <span class="nombre-zona">Zona A</span>
         <span class="tiempo" id="tA">0:00.0</span>
       </button>
@@ -64,7 +67,7 @@
     <div class="fila-zona zonaB">
       <span id="contadorEntradasB" class="contador">0</span>
       <button class="zona b" onclick="cambiarZona('B')">
-        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
         <span class="nombre-zona">Zona B</span>
         <span class="tiempo" id="tB">0:00.0</span>
       </button>
@@ -74,7 +77,7 @@
     <div class="fila-zona zonaCentro">
       <span id="contadorEntradasCentro" class="contador">0</span>
       <button class="zona centro" onclick="cambiarZona('D')">
-        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
         <span class="nombre-zona">Centro</span>
         <span class="tiempo" id="tD">0:00.0</span>
       </button>
@@ -84,7 +87,7 @@
     <div class="fila-zona zonaC">
       <span id="contadorEntradasC" class="contador">0</span>
       <button class="zona c" onclick="cambiarZona('C')">
-        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
         <span class="nombre-zona">Zona C</span>
         <span class="tiempo" id="tC">0:00.0</span>
       </button>
@@ -92,303 +95,303 @@
     </div>
 
     <button class="velocidad" onclick="cambiarVelocidad()">X2</button>
-    
+
   </div>
 
 
   <div class="acciones">
-      <button class="accion" style="background-color: rgb(217, 3, 3);" onclick="detener()">Detener</button>
-      <button class="accion" style="background:#00ca03;" onclick="guardar()">Guardar</button>
-      <button class="accion" style="background:#9C27B0;" onclick="restablecer()">Restablecer</button>
+    <button class="accion btn-detener" onclick="detener()">Detener</button>
+    <button class="accion btn-guardar" onclick="guardar()">Guardar</button>
+    <button class="accion btn-restablecer" onclick="restablecer()">Restablecer</button>
   </div>
-    
+
 
   <button class="atras" onclick="location.href='index.html'">Atrás</button>
 
   <div id="guardados" style="margin-top:20px; text-align:left; font-size:16px;"></div>
 
-<script>
-  // =========================
-  // Estado cronómetros (Y)
-  // =========================
-  let tiempos = { A: 0, B: 0, C: 0, D: 0 };
-  let inicio = null;
-  let zonaActiva = null;
-  let ultimoZona = null;
-  let intervalo = null;
+  <script>
+    // =========================
+    // Estado cronómetros (Y)
+    // =========================
+    let tiempos = { A: 0, B: 0, C: 0, D: 0 };
+    let inicio = null;
+    let zonaActiva = null;
+    let ultimoZona = null;
+    let intervalo = null;
 
-  let contadorGuardados = 1;
-  let registros = [];
+    let contadorGuardados = 1;
+    let registros = [];
 
-  let contadorEntradasA = 0;
-  let contadorEntradasB = 0;
-  let contadorEntradasC = 0;
-  let contadorEntradasCentro = 0;
+    let contadorEntradasA = 0;
+    let contadorEntradasB = 0;
+    let contadorEntradasC = 0;
+    let contadorEntradasCentro = 0;
 
-  let repeticionesA = 0;
-  let repeticionesB = 0;
-  let repeticionesC = 0;
-  let zonaAntesCentro = null;
+    let repeticionesA = 0;
+    let repeticionesB = 0;
+    let repeticionesC = 0;
+    let zonaAntesCentro = null;
 
-  // Factor de velocidad (1 = normal, 2 = doble)
-  let factorVelocidad = 1;
+    // Factor de velocidad (1 = normal, 2 = doble)
+    let factorVelocidad = 1;
 
-  // =========================
-  // Temporizador de prueba
-  // =========================
-  let pruebaEnMarcha = false;
-  let pruebaInicioMs = null;
-  let pruebaDuracionMs = 0;
-  let pruebaIntervalo = null;
+    // =========================
+    // Temporizador de prueba
+    // =========================
+    let pruebaEnMarcha = false;
+    let pruebaInicioMs = null;
+    let pruebaDuracionMs = 0;
+    let pruebaIntervalo = null;
 
-  let pruebaMinInicial = 0;
-  let pruebaSegInicial = 0;
+    let pruebaMinInicial = 0;
+    let pruebaSegInicial = 0;
 
-  function clamp(n, min, max) {
-    return Math.max(min, Math.min(max, n));
-  }
-
-  function leerDuracionDesdeInputs(){
-    const minEl = document.getElementById("minutosPrueba");
-    const segEl = document.getElementById("segundosPrueba");
-
-    let min = parseInt((minEl.value || "0").replace(/\D/g, ""), 10);
-    let seg = parseInt((segEl.value || "0").replace(/\D/g, ""), 10);
-
-    if (Number.isNaN(min)) min = 0;
-    if (Number.isNaN(seg)) seg = 0;
-
-    min = clamp(min, 0, 60);
-    seg = clamp(seg, 0, 59);
-
-    // ✅ siempre 2 dígitos en el input
-    minEl.value = String(min).padStart(2, "0");
-    segEl.value = String(seg).padStart(2, "0");
-
-    return { min, seg, totalMs: (min * 60 + seg) * 1000 };
-  }
-
-
-  function formatearMMSS(ms) {
-    const totalSec = Math.max(0, Math.ceil(ms / 1000)); // ceil para que no “salte” raro
-    const m = Math.floor(totalSec / 60);
-    const s = totalSec % 60;
-    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-  }
-
-  function tiempoRestantePruebaMs() {
-    // Si no está en marcha, mostramos el valor cargado (sin contar)
-    if (!pruebaEnMarcha || pruebaInicioMs === null) return pruebaDuracionMs;
-
-    const transcurrido = Date.now() - pruebaInicioMs;
-    return Math.max(0, pruebaDuracionMs - transcurrido);
-  }
-
-  function actualizarDisplayPrueba() {
-    document.getElementById("tiempoPrueba").innerText = formatearMMSS(tiempoRestantePruebaMs());
-  }
-
-  function iniciarPrueba() {
-    // Guardamos como inicial lo que haya en inputs
-    const data = leerDuracionDesdeInputs();
-
-    pruebaMinInicial = data.min;
-    pruebaSegInicial = data.seg;
-    pruebaDuracionMs = data.totalMs;
-
-    if (pruebaDuracionMs <= 0) {
-      alert("Pon un tiempo mayor que 0.");
-      return;
+    function clamp(n, min, max) {
+      return Math.max(min, Math.min(max, n));
     }
 
-    // Arrancar prueba
-    pruebaEnMarcha = true;
-    pruebaInicioMs = Date.now();
+    function leerDuracionDesdeInputs() {
+      const minEl = document.getElementById("minutosPrueba");
+      const segEl = document.getElementById("segundosPrueba");
 
-    // Intervalo UI
-    if (pruebaIntervalo) clearInterval(pruebaIntervalo);
-    pruebaIntervalo = setInterval(() => {
+      let min = parseInt((minEl.value || "0").replace(/\D/g, ""), 10);
+      let seg = parseInt((segEl.value || "0").replace(/\D/g, ""), 10);
+
+      if (Number.isNaN(min)) min = 0;
+      if (Number.isNaN(seg)) seg = 0;
+
+      min = clamp(min, 0, 60);
+      seg = clamp(seg, 0, 59);
+
+      // ✅ siempre 2 dígitos en el input
+      minEl.value = String(min).padStart(2, "0");
+      segEl.value = String(seg).padStart(2, "0");
+
+      return { min, seg, totalMs: (min * 60 + seg) * 1000 };
+    }
+
+
+    function formatearMMSS(ms) {
+      const totalSec = Math.max(0, Math.ceil(ms / 1000)); // ceil para que no “salte” raro
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function tiempoRestantePruebaMs() {
+      // Si no está en marcha, mostramos el valor cargado (sin contar)
+      if (!pruebaEnMarcha || pruebaInicioMs === null) return pruebaDuracionMs;
+
+      const transcurrido = Date.now() - pruebaInicioMs;
+      return Math.max(0, pruebaDuracionMs - transcurrido);
+    }
+
+    function actualizarDisplayPrueba() {
+      document.getElementById("tiempoPrueba").innerText = formatearMMSS(tiempoRestantePruebaMs());
+    }
+
+    function iniciarPrueba() {
+      // Guardamos como inicial lo que haya en inputs
+      const data = leerDuracionDesdeInputs();
+
+      pruebaMinInicial = data.min;
+      pruebaSegInicial = data.seg;
+      pruebaDuracionMs = data.totalMs;
+
+      if (pruebaDuracionMs <= 0) {
+        alert("Pon un tiempo mayor que 0.");
+        return;
+      }
+
+      // Arrancar prueba
+      pruebaEnMarcha = true;
+      pruebaInicioMs = Date.now();
+
+      // Intervalo UI
+      if (pruebaIntervalo) clearInterval(pruebaIntervalo);
+      pruebaIntervalo = setInterval(() => {
+        actualizarDisplayPrueba();
+
+        // Si llega a 0: fin de prueba
+        if (tiempoRestantePruebaMs() === 0) {
+          clearInterval(pruebaIntervalo);
+          pruebaIntervalo = null;
+          pruebaEnMarcha = false;
+
+          // Parar cronómetros al acabar
+          detener();
+          alert("¡Fin de la prueba!");
+        }
+      }, 200);
+
       actualizarDisplayPrueba();
-
-      // Si llega a 0: fin de prueba
-      if (tiempoRestantePruebaMs() === 0) {
-        clearInterval(pruebaIntervalo);
-        pruebaIntervalo = null;
-        pruebaEnMarcha = false;
-
-        // Parar cronómetros al acabar
-        detener();
-        alert("¡Fin de la prueba!");
-      }
-    }, 200);
-
-    actualizarDisplayPrueba();
-  }
-
-  // Inicializar display (después de declarar funciones)
-  window.addEventListener("DOMContentLoaded", () => {
-    const data = leerDuracionDesdeInputs();
-    pruebaMinInicial = data.min;
-    pruebaSegInicial = data.seg;
-    pruebaDuracionMs = data.totalMs;
-    actualizarDisplayPrueba();
-  });
-
-  // =========================
-  // Lógica cronómetros
-  // =========================
-  function cambiarZona(nuevaZona) {
-    // La prueba solo empieza con el botón "Iniciar"
-    if (!pruebaEnMarcha) {
-      alert("Primero inicia el temporizador de la prueba.");
-      return;
     }
 
-    // Si ya terminó, no dejar reanudar
-    if (tiempoRestantePruebaMs() === 0) return;
-
-    const ahora = Date.now();
-
-    // Acumular tiempo de la zona anterior
-    if (zonaActiva !== null) {
-      tiempos[zonaActiva] += (ahora - inicio) * factorVelocidad;
-    }
-
-    // prevZona = la actual si hay una activa; si no, la última conocida (para “reanudar” tras detener)
-    const prevZona = (zonaActiva !== null) ? zonaActiva : ultimoZona;
-
-    // Repeticiones: venimos de Centro y volvemos al mismo brazo que había antes de entrar al centro
-    if (prevZona === "D" && nuevaZona !== "D" && zonaAntesCentro === nuevaZona) {
-      if (nuevaZona === "A") {
-        repeticionesA++;
-        document.getElementById("contadorRepeticionesA").innerText = repeticionesA;
-      }
-      if (nuevaZona === "B") {
-        repeticionesB++;
-        document.getElementById("contadorRepeticionesB").innerText = repeticionesB;
-      }
-      if (nuevaZona === "C") {
-        repeticionesC++;
-        document.getElementById("contadorRepeticionesC").innerText = repeticionesC;
-      }
-    }
-
-    // Guardar el brazo antes de entrar al centro
-    if (prevZona !== "D" && nuevaZona === "D") {
-      zonaAntesCentro = prevZona;
-    }
-
-    // Entradas (solo si realmente cambias de zona)
-    if (nuevaZona === "A" && prevZona !== "A") {
-      contadorEntradasA++;
-      document.getElementById("contadorEntradasA").innerText = contadorEntradasA;
-    }
-    if (nuevaZona === "B" && prevZona !== "B") {
-      contadorEntradasB++;
-      document.getElementById("contadorEntradasB").innerText = contadorEntradasB;
-    }
-    if (nuevaZona === "C" && prevZona !== "C") {
-      contadorEntradasC++;
-      document.getElementById("contadorEntradasC").innerText = contadorEntradasC;
-    }
-    if (nuevaZona === "D" && prevZona !== "D") {
-      contadorEntradasCentro++;
-      document.getElementById("contadorEntradasCentro").innerText = contadorEntradasCentro;
-    }
-
-    zonaActiva = nuevaZona;
-    inicio = ahora;
-    ultimoZona = nuevaZona;
-
-    if (!intervalo) {
-      intervalo = setInterval(actualizarPantalla, 100);
-    }
-  }
-
-  function detener() {
-    const ahora = Date.now();
-
-    if (zonaActiva !== null) {
-      tiempos[zonaActiva] += (ahora - inicio) * factorVelocidad;
-      ultimoZona = zonaActiva;
-    }
-
-    clearInterval(intervalo);
-    intervalo = null;
-    zonaActiva = null;
-  }
-
-  function actualizarPantalla() {
-    const ahora = Date.now();
-    const temp = { ...tiempos };
-
-    if (zonaActiva !== null) {
-      temp[zonaActiva] += (ahora - inicio) * factorVelocidad;
-    }
-
-    document.getElementById("tA").innerText = formatearTiempo(temp.A);
-    document.getElementById("tB").innerText = formatearTiempo(temp.B);
-    document.getElementById("tC").innerText = formatearTiempo(temp.C);
-    document.getElementById("tD").innerText = formatearTiempo(temp.D);
-  }
-
-  function formatearTiempo(ms) {
-    const totalDecimas = Math.floor(ms / 100);
-    const decimas = totalDecimas % 10;
-    const totalSegundos = Math.floor(totalDecimas / 10);
-    const segundos = totalSegundos % 60;
-    const minutos = Math.floor(totalSegundos / 60);
-
-    return `${minutos}:${segundos.toString().padStart(2, "0")}.${decimas}`;
-  }
-
-  function cambiarVelocidad() {
-    const ahora = Date.now();
-
-    // Si hay zona activa, acumulamos con velocidad actual antes de cambiar
-    if (zonaActiva !== null) {
-      tiempos[zonaActiva] += (ahora - inicio) * factorVelocidad;
-      inicio = ahora;
-    }
-
-    factorVelocidad = (factorVelocidad === 1) ? 2 : 1;
-
-    document.querySelectorAll(".velocidad").forEach(btn => {
-      btn.innerText = (factorVelocidad === 1) ? "X2" : "X1";
+    // Inicializar display (después de declarar funciones)
+    window.addEventListener("DOMContentLoaded", () => {
+      const data = leerDuracionDesdeInputs();
+      pruebaMinInicial = data.min;
+      pruebaSegInicial = data.seg;
+      pruebaDuracionMs = data.totalMs;
+      actualizarDisplayPrueba();
     });
 
-    actualizarPantalla();
-  }
+    // =========================
+    // Lógica cronómetros
+    // =========================
+    function cambiarZona(nuevaZona) {
+      // La prueba solo empieza con el botón "Iniciar"
+      if (!pruebaEnMarcha) {
+        alert("Primero inicia el temporizador de la prueba.");
+        return;
+      }
 
-  // =========================
-  // Guardados
-  // =========================
-  function guardar() {
-    detener();
+      // Si ya terminó, no dejar reanudar
+      if (tiempoRestantePruebaMs() === 0) return;
 
-    let nombre = document.getElementById("nombreRaton").value.trim();
-    if (!nombre) nombre = `Guardado por defecto de ratón ${contadorGuardados}`;
-    contadorGuardados++;
+      const ahora = Date.now();
 
-    const existente = registros.find(r => r.nombre === nombre);
-    if (existente) {
-      existente.A += tiempos.A;
-      existente.B += tiempos.B;
-      existente.C += tiempos.C;
-      existente.D += tiempos.D;
-    } else {
-      registros.push({ nombre, A: tiempos.A, B: tiempos.B, C: tiempos.C, D: tiempos.D });
+      // Acumular tiempo de la zona anterior
+      if (zonaActiva !== null) {
+        tiempos[zonaActiva] += (ahora - inicio) * factorVelocidad;
+      }
+
+      // prevZona = la actual si hay una activa; si no, la última conocida (para “reanudar” tras detener)
+      const prevZona = (zonaActiva !== null) ? zonaActiva : ultimoZona;
+
+      // Repeticiones: venimos de Centro y volvemos al mismo brazo que había antes de entrar al centro
+      if (prevZona === "D" && nuevaZona !== "D" && zonaAntesCentro === nuevaZona) {
+        if (nuevaZona === "A") {
+          repeticionesA++;
+          document.getElementById("contadorRepeticionesA").innerText = repeticionesA;
+        }
+        if (nuevaZona === "B") {
+          repeticionesB++;
+          document.getElementById("contadorRepeticionesB").innerText = repeticionesB;
+        }
+        if (nuevaZona === "C") {
+          repeticionesC++;
+          document.getElementById("contadorRepeticionesC").innerText = repeticionesC;
+        }
+      }
+
+      // Guardar el brazo antes de entrar al centro
+      if (prevZona !== "D" && nuevaZona === "D") {
+        zonaAntesCentro = prevZona;
+      }
+
+      // Entradas (solo si realmente cambias de zona)
+      if (nuevaZona === "A" && prevZona !== "A") {
+        contadorEntradasA++;
+        document.getElementById("contadorEntradasA").innerText = contadorEntradasA;
+      }
+      if (nuevaZona === "B" && prevZona !== "B") {
+        contadorEntradasB++;
+        document.getElementById("contadorEntradasB").innerText = contadorEntradasB;
+      }
+      if (nuevaZona === "C" && prevZona !== "C") {
+        contadorEntradasC++;
+        document.getElementById("contadorEntradasC").innerText = contadorEntradasC;
+      }
+      if (nuevaZona === "D" && prevZona !== "D") {
+        contadorEntradasCentro++;
+        document.getElementById("contadorEntradasCentro").innerText = contadorEntradasCentro;
+      }
+
+      zonaActiva = nuevaZona;
+      inicio = ahora;
+      ultimoZona = nuevaZona;
+
+      if (!intervalo) {
+        intervalo = setInterval(actualizarPantalla, 100);
+      }
     }
 
-    mostrarGuardados();
-  }
+    function detener() {
+      const ahora = Date.now();
 
-  function mostrarGuardados() {
-    const div = document.getElementById("guardados");
-    div.innerHTML = "<h3>Guardados:</h3>";
+      if (zonaActiva !== null) {
+        tiempos[zonaActiva] += (ahora - inicio) * factorVelocidad;
+        ultimoZona = zonaActiva;
+      }
 
-    registros.forEach((r, index) => {
-      div.innerHTML += `
+      clearInterval(intervalo);
+      intervalo = null;
+      zonaActiva = null;
+    }
+
+    function actualizarPantalla() {
+      const ahora = Date.now();
+      const temp = { ...tiempos };
+
+      if (zonaActiva !== null) {
+        temp[zonaActiva] += (ahora - inicio) * factorVelocidad;
+      }
+
+      document.getElementById("tA").innerText = formatearTiempo(temp.A);
+      document.getElementById("tB").innerText = formatearTiempo(temp.B);
+      document.getElementById("tC").innerText = formatearTiempo(temp.C);
+      document.getElementById("tD").innerText = formatearTiempo(temp.D);
+    }
+
+    function formatearTiempo(ms) {
+      const totalDecimas = Math.floor(ms / 100);
+      const decimas = totalDecimas % 10;
+      const totalSegundos = Math.floor(totalDecimas / 10);
+      const segundos = totalSegundos % 60;
+      const minutos = Math.floor(totalSegundos / 60);
+
+      return `${minutos}:${segundos.toString().padStart(2, "0")}.${decimas}`;
+    }
+
+    function cambiarVelocidad() {
+      const ahora = Date.now();
+
+      // Si hay zona activa, acumulamos con velocidad actual antes de cambiar
+      if (zonaActiva !== null) {
+        tiempos[zonaActiva] += (ahora - inicio) * factorVelocidad;
+        inicio = ahora;
+      }
+
+      factorVelocidad = (factorVelocidad === 1) ? 2 : 1;
+
+      document.querySelectorAll(".velocidad").forEach(btn => {
+        btn.innerText = (factorVelocidad === 1) ? "X2" : "X1";
+      });
+
+      actualizarPantalla();
+    }
+
+    // =========================
+    // Guardados
+    // =========================
+    function guardar() {
+      detener();
+
+      let nombre = document.getElementById("nombreRaton").value.trim();
+      if (!nombre) nombre = `Guardado por defecto de ratón ${contadorGuardados}`;
+      contadorGuardados++;
+
+      const existente = registros.find(r => r.nombre === nombre);
+      if (existente) {
+        existente.A += tiempos.A;
+        existente.B += tiempos.B;
+        existente.C += tiempos.C;
+        existente.D += tiempos.D;
+      } else {
+        registros.push({ nombre, A: tiempos.A, B: tiempos.B, C: tiempos.C, D: tiempos.D });
+      }
+
+      mostrarGuardados();
+    }
+
+    function mostrarGuardados() {
+      const div = document.getElementById("guardados");
+      div.innerHTML = "<h3>Guardados:</h3>";
+
+      registros.forEach((r, index) => {
+        div.innerHTML += `
         <div style="margin-bottom:10px;">
           <strong>${r.nombre}</strong><br>
           A: ${formatearTiempo(r.A)} |
@@ -399,76 +402,77 @@
                   style="margin-left:10px; background:#d32f2f; color:white; border:none; padding:3px 6px; border-radius:4px; cursor:pointer;">Eliminar</button>
         </div>
       `;
-    });
-  }
+      });
+    }
 
-  function eliminar(index) {
-    registros.splice(index, 1);
-    mostrarGuardados();
-  }
+    function eliminar(index) {
+      registros.splice(index, 1);
+      mostrarGuardados();
+    }
 
-  // =========================
-  // Reset total
-  // =========================
-  function restablecer() {
-    detener();
+    // =========================
+    // Reset total
+    // =========================
+    function restablecer() {
+      detener();
 
-    // Reset cronómetros
-    tiempos = { A: 0, B: 0, C: 0, D: 0 };
-    document.getElementById("tA").innerText = "0:00.0";
-    document.getElementById("tB").innerText = "0:00.0";
-    document.getElementById("tC").innerText = "0:00.0";
-    document.getElementById("tD").innerText = "0:00.0";
+      // Reset cronómetros
+      tiempos = { A: 0, B: 0, C: 0, D: 0 };
+      document.getElementById("tA").innerText = "0:00.0";
+      document.getElementById("tB").innerText = "0:00.0";
+      document.getElementById("tC").innerText = "0:00.0";
+      document.getElementById("tD").innerText = "0:00.0";
 
-    contadorEntradasA = 0; document.getElementById("contadorEntradasA").innerText = "0";
-    contadorEntradasB = 0; document.getElementById("contadorEntradasB").innerText = "0";
-    contadorEntradasC = 0; document.getElementById("contadorEntradasC").innerText = "0";
-    contadorEntradasCentro = 0; document.getElementById("contadorEntradasCentro").innerText = "0";
+      contadorEntradasA = 0; document.getElementById("contadorEntradasA").innerText = "0";
+      contadorEntradasB = 0; document.getElementById("contadorEntradasB").innerText = "0";
+      contadorEntradasC = 0; document.getElementById("contadorEntradasC").innerText = "0";
+      contadorEntradasCentro = 0; document.getElementById("contadorEntradasCentro").innerText = "0";
 
-    repeticionesA = 0; document.getElementById("contadorRepeticionesA").innerText = "0";
-    repeticionesB = 0; document.getElementById("contadorRepeticionesB").innerText = "0";
-    repeticionesC = 0; document.getElementById("contadorRepeticionesC").innerText = "0";
+      repeticionesA = 0; document.getElementById("contadorRepeticionesA").innerText = "0";
+      repeticionesB = 0; document.getElementById("contadorRepeticionesB").innerText = "0";
+      repeticionesC = 0; document.getElementById("contadorRepeticionesC").innerText = "0";
 
-    zonaAntesCentro = null;
-    ultimoZona = null;
+      zonaAntesCentro = null;
+      ultimoZona = null;
 
-    // Reset velocidad
-    factorVelocidad = 1;
-    document.querySelectorAll(".velocidad").forEach(btn => btn.innerText = "X2");
+      // Reset velocidad
+      factorVelocidad = 1;
+      document.querySelectorAll(".velocidad").forEach(btn => btn.innerText = "X2");
 
-    // ✅ Reset prueba: vuelve al valor inicial y NO inicia
-    if (pruebaIntervalo) clearInterval(pruebaIntervalo);
-    pruebaIntervalo = null;
-    pruebaEnMarcha = false;
-    pruebaInicioMs = null;
+      // ✅ Reset prueba: vuelve al valor inicial y NO inicia
+      if (pruebaIntervalo) clearInterval(pruebaIntervalo);
+      pruebaIntervalo = null;
+      pruebaEnMarcha = false;
+      pruebaInicioMs = null;
 
-    document.getElementById("minutosPrueba").value = pruebaMinInicial;
-    document.getElementById("segundosPrueba").value = pruebaSegInicial;
-    pruebaDuracionMs = (pruebaMinInicial * 60 + pruebaSegInicial) * 1000;
+      document.getElementById("minutosPrueba").value = pruebaMinInicial;
+      document.getElementById("segundosPrueba").value = pruebaSegInicial;
+      pruebaDuracionMs = (pruebaMinInicial * 60 + pruebaSegInicial) * 1000;
 
-    actualizarDisplayPrueba();
-  }
+      actualizarDisplayPrueba();
+    }
 
-  function stepPrueba(tipo, delta){
-  const minEl = document.getElementById("minutosPrueba");
-  const segEl = document.getElementById("segundosPrueba");
+    function stepPrueba(tipo, delta) {
+      const minEl = document.getElementById("minutosPrueba");
+      const segEl = document.getElementById("segundosPrueba");
 
-  // aseguro formato/clamp antes
-  const data = leerDuracionDesdeInputs();
-  let min = data.min;
-  let seg = data.seg;
+      // aseguro formato/clamp antes
+      const data = leerDuracionDesdeInputs();
+      let min = data.min;
+      let seg = data.seg;
 
-  if (tipo === "min") min += delta;
-  if (tipo === "seg") seg += delta;
+      if (tipo === "min") min += delta;
+      if (tipo === "seg") seg += delta;
 
-  min = clamp(min, 0, 60);
-  seg = clamp(seg, 0, 59);
+      min = clamp(min, 0, 60);
+      seg = clamp(seg, 0, 59);
 
-  minEl.value = String(min).padStart(2, "0");
-  segEl.value = String(seg).padStart(2, "0");
-  }
+      minEl.value = String(min).padStart(2, "0");
+      segEl.value = String(seg).padStart(2, "0");
+    }
 
-</script>
+  </script>
 
 </body>
+
 </html>

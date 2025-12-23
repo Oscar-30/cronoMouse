@@ -1,36 +1,48 @@
+/* Estilos específicos para Cronómetro Caja */
+
 .fila-zona {
+  /* Usamos la definición base de Y-layout pero la podemos sobrescribir si hace falta */
   display: flex;
   align-items: center;
-  justify-content:center;
-  width: 350px;   /* mismo ancho para todas las filas */
-  margin: 10px;    
-  padding: 0px 20px; /* espacio interno a la izquierda y derecha */
-  gap: 10px; /* espacio entre los elementos */
+  justify-content: center;
+  margin: 10px auto;
+  padding: 0 20px;
+  gap: 20px;
+  width: auto;
+  max-width: 600px;
 }
 
-.contador {
-  font-size: 20px;
-  font-weight: bold;
-  color: black;
-  margin-right: 0px;
-  padding: 5px;
-  border: black 2px solid;
-  border-radius: 3px;
+/* El botón de velocidad aquí puede tener un ajuste específico de margen si se quiere */
+.fila-zona .velocidad {
+  margin-left: 20px;
 }
 
-.velocidad {
-    background: #ff9800;
-    color: white;
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 2px solid transparent; /* 👈 borde siempre presente */
-    border-radius: 10px;
-    cursor: pointer;
-    margin-left: auto;
-    box-sizing: border-box; /* 👈 asegura que el tamaño no cambie */
-}
+/* Responsive para caja */
+@media (max-width: 600px) {
+  .fila-zona {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "BTN BTN"
+      "C1  VEL";
+    gap: 12px;
+    justify-items: center;
+    width: 100%;
+  }
 
-.velocidad:hover {
-    background: #e68a00;
-    border-color: black; /* 👈 solo cambia el color del borde */
+  .fila-zona>button.zona {
+    grid-area: BTN;
+  }
+
+  .fila-zona>.contador {
+    grid-area: C1;
+    align-self: center;
+    justify-self: end;
+  }
+
+  .fila-zona>.velocidad {
+    grid-area: VEL;
+    margin: 0;
+    justify-self: start;
+  }
 }

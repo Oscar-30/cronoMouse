@@ -1,70 +1,141 @@
-/* Ajuste de fila-zona para que no fuerce 350px */
-.fila-zona{
-  width: auto;          /* antes tenías 350px fijo */
-  padding: 0;           /* opcional */
-  margin: 0;            /* lo controla el grid */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-}
+/* =========================================
+   Layout Y (Zonas) - Específico
+   ========================================= */
 
-.contador {
-  font-size: 20px;
-  font-weight: bold;
-  color: black;
-  margin-right: 0px;
-  padding: 5px;
-  border: black 2px solid;
-  border-radius: 3px;
-}
-
-.velocidad {
-    background: #ff9800;
-    color: white;
-    padding: 10px 15px;
-    font-size: 16px;
-    border: 2px solid transparent; /* 👈 borde siempre presente */
-    border-radius: 10px;
-    cursor: pointer;    
-    box-sizing: border-box; /* 👈 asegura que el tamaño no cambie */
-}
-
-.velocidad:hover {
-    background: #e68a00;
-    border-color: black;
-}
-
-.contador.repeticion {
-  color: blue;
-}
-
-/* Ocupa espacio pero no se ve */
-.placeholder{
-  visibility: hidden;
-}
-
-button.zona{
-  width: clamp(95px, 18vw, 130px);
-  height: clamp(95px, 18vw, 130px);
-  border-radius: 50%;
+/* Panel de Prueba (Temporizador) */
+.prueba {
+  background: var(--pk-bg-card);
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  box-shadow: var(--pk-shadow);
+  padding: 20px 24px;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto 40px auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  gap: 6px;
-  border: 3px solid #333;
+  gap: 16px;
 }
 
-/* Icono más pequeño dentro del botón */
-button.zona img{
-  width: 22px;
-  height: 22px;
-  margin: 0; /* quita margin-right del common si te lo pisa */
+.prueba-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
 }
 
-/* Contenedor en forma de Y */
-.y-layout{
+/* Stepper (Inputs de tiempo) */
+.stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stepper-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--pk-text-muted);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.stepper-box {
+  display: flex;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.stepper-box input {
+  width: 50px;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  border: none;
+  outline: none;
+  color: var(--pk-text-main);
+  padding: 8px 0;
+}
+
+.stepper-btns {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid #d1d5db;
+}
+
+.stepper-btn {
+  background: #f9fafb;
+  border: none;
+  cursor: pointer;
+  font-size: 10px;
+  padding: 0 6px;
+  height: 50%;
+  color: #6b7280;
+  transition: background 0.1s;
+}
+
+.stepper-btn:hover {
+  background: #e5e7eb;
+  color: #111;
+}
+
+.stepper-btn:first-child {
+  border-bottom: 1px solid #d1d5db;
+}
+
+/* Separador de tiempo */
+.sep {
+  font-size: 24px;
+  font-weight: 300;
+  color: #9ca3af;
+  margin-top: 18px;
+}
+
+/* Botón Iniciar Prueba */
+.btn-iniciar {
+  background: var(--pk-success);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(34, 197, 94, 0.3);
+  transition: transform 0.1s, box-shadow 0.1s;
+  height: 42px;
+  margin-top: 18px;
+}
+
+.btn-iniciar:hover {
+  background: #16a34a;
+  box-shadow: 0 4px 6px rgba(34, 197, 94, 0.4);
+}
+
+.btn-iniciar:active {
+  transform: translateY(1px);
+}
+
+.prueba-display {
+  font-size: 14px;
+  color: var(--pk-text-muted);
+  background: #f3f4f6;
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-weight: 500;
+}
+
+.prueba-display span {
+  color: var(--pk-text-main);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Grid Layout */
+.y-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-areas:
@@ -72,174 +143,57 @@ button.zona img{
     "CENTRO CENTRO"
     "C C"
     "VELOCIDAD VELOCIDAD";
-  gap: 14px 24px;
-  align-items: center;
+  gap: 30px 40px;
   justify-items: center;
-  width: min(720px, 100%);
-  margin: 10px auto 0;
-}
-
-.nombre-zona{
-  font-size: 15px;
-  font-weight: bold;
-  line-height: 1.1;
-  text-align: center;
-}
-
-/* Posiciones */
-.zonaA { grid-area: A; }
-.zonaB { grid-area: B; }
-.zonaCentro { grid-area: CENTRO; }
-.zonaC { grid-area: C; }
-.velocidad { grid-area: VELOCIDAD; }
-
-
-.prueba{
-  width: min(500px, 100%);
-  margin: 12px auto 18px;
-  padding: 12px 14px;
-  border: 2px solid #111;
-  border-radius: 12px;  
-}
-
-.prueba-inputs{
-  display: flex;
-  align-items: end;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;  
-}
-
-.prueba-inputs label{
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #222;  
-}
-
-.prueba-inputs input{
-  width: 50px;
-  padding: 10px 12px;
-  font-size: 18px;
-  border: 2px solid #111;
-  border-radius: 10px;
-  outline: none;
-  font-weight: bold;
-}
-
-.prueba-inputs input:focus{
-  box-shadow: 0 0 0 3px rgba(0,0,0,0.15);
-}
-
-.sep{
-  font-size: 22px;
-  font-weight: 800;
-  padding: 0 2px;
-}
-
-.btn-iniciar{
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: 2px solid #111;
-  background: #00ca03;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.btn-iniciar:hover{
-  filter: brightness(0.95);
-}
-
-.btn-iniciar:focus{
-  background-color: grey;
-}
-
-.prueba-display{
-  margin-top: 10px;
-  text-align: center;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-#tiempoPrueba{
-  display: inline-block;
-  min-width: 70px;
-}
-
-.stepper{
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #333;
-}
-
-.stepper-box{
-  display: flex;
   align-items: center;
-  border: 2px solid #333;
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
+  max-width: 600px;
+  margin: 0 auto 40px;
 }
 
-.stepper-box input{
-  width: 64px;
-  padding: 10px 12px;
-  font-size: 18px;
-  font-weight: 800;
-  text-align: center;
-  border: none;
-  outline: none;
-}
-
-.stepper-btns{
+.fila-zona {
   display: flex;
-  flex-direction: column;
-  border-left: 2px solid #333;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
 }
 
-.stepper-btn{
-  width: 36px;
-  height: 20px;
-  border: none;
-  cursor: pointer;
-  font-weight: 900;
-  background: #f5f5f5;
+.placeholder {
+  visibility: hidden;
 }
 
-.stepper-btn:hover{
-  background: #eaeaea;
+/* Áreas */
+.zonaA {
+  grid-area: A;
 }
 
-.stepper-btn:active{
-  transform: translateY(1px);
+.zonaB {
+  grid-area: B;
+}
+
+.zonaCentro {
+  grid-area: CENTRO;
+}
+
+.zonaC {
+  grid-area: C;
+}
+
+.velocidad {
+  grid-area: VELOCIDAD;
 }
 
 
-
-/* Móviles */
-@media (max-width: 520px){
-
-  /* (mantén tu Y si quieres) */
-  .y-layout{
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "A B"
-      "CENTRO CENTRO"
-      "C C"
-      "VELOCIDAD VELOCIDAD";
+/* Responsive */
+@media (max-width: 600px) {
+  .y-layout {
+    gap: 20px;
   }
 
-  /* cada fila: botón arriba, contadores abajo */
-  .fila-zona{
+  .fila-zona {
     display: grid;
-    grid-template-columns: 1fr 1fr;   /* 2 contadores abajo */
+    grid-template-columns: 1fr 1fr;
     grid-template-areas:
       "BTN BTN"
       "C1  C2";
@@ -247,23 +201,19 @@ button.zona img{
     justify-items: center;
   }
 
-  /* el botón ocupa la fila de arriba */
-  .fila-zona > button.zona{
+  .fila-zona>button.zona {
     grid-area: BTN;
   }
 
-  /* primer contador (entradas) abajo-izq */
-  .fila-zona > .contador:not(.repeticion){
+  .fila-zona>.contador:nth-of-type(1) {
     grid-area: C1;
   }
 
-  /* segundo contador (repetición) abajo-der */
-  .fila-zona > .contador.repeticion{
+  .fila-zona>.contador:nth-of-type(2) {
     grid-area: C2;
   }
 
-  /* el placeholder del centro no hace falta en móvil */
-  .fila-zona > .placeholder{
+  .placeholder {
     display: none;
   }
 }

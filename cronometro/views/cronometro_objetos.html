@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="viewport">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/cronometro_objetos.css">
   <link rel="stylesheet" href="../common/style.css">
   <title>Cronómetro Objetos</title>
@@ -11,25 +14,24 @@
 
 <body>
   <a href="index.html">
-    <img class="cronoMouse" src="../img/CronoMouse text.png" width="30%">
+    <img class="cronoMouse" src="../img/logo.svg" alt="CronoMouse Logo">
   </a>
   <h1>Cronómetro Objetos</h1>
 
   <!-- Caja de texto para nombre del ratón -->
-  <input type="text" id="nombreRaton" placeholder="Nombre del ratón" 
-         style="margin-bottom: 20px; padding: 10px; font-size: 16px; width: 280px;">
+  <input type="text" id="nombreRaton" placeholder="Nombre del ratón">
 
   <div class="botones-principales">
-    <button class="objeto a" onclick="cambiarZona('A')">
-      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
+    <button class="objeto zona a" onclick="cambiarZona('A')">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
       <div class="texto-boton">
         <span class="nombre">Objeto 1</span>
         <span class="tiempo" id="tA">0:00.0</span>
       </div>
     </button>
 
-    <button class="objeto b" onclick="cambiarZona('B')">
-      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
+    <button class="objeto zona b" onclick="cambiarZona('B')">
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
       <div class="texto-boton">
         <span class="nombre">Objeto 2</span>
         <span class="tiempo" id="tB">0:00.0</span>
@@ -40,10 +42,10 @@
   <!-- Contenedor dinámico de botones -->
   <div id="botonesZona"></div>
 
-  <div class="acciones">    
-    <button class="accion" style="background-color: rgb(217, 3, 3);" onclick="detener()">Detener</button>
-    <button class="accion" style="background:#00ca03;" onclick="guardar()">Guardar</button>
-    <button class="accion" style="background:#9C27B0;" onclick="restablecer()">Restablecer</button>
+  <div class="acciones">
+    <button class="accion btn-detener" onclick="detener()">Detener</button>
+    <button class="accion btn-guardar" onclick="guardar()">Guardar</button>
+    <button class="accion btn-restablecer" onclick="restablecer()">Restablecer</button>
   </div>
 
   <button class="atras" onclick="location.href='index.html'">Atrás</button>
@@ -161,4 +163,5 @@
     }
   </script>
 </body>
+
 </html>
