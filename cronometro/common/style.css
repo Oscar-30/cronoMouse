@@ -59,10 +59,10 @@ h1 {
 
 /* Logo Global */
 .cronoMouse {
-    width: 180px;
+    width: 250px;
     max-width: 100%;
     height: auto;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     transition: transform 0.2s ease;
     filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
 }
