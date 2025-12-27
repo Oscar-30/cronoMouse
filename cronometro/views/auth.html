@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../common/style.css">
+  <title>Autenticación - CronoMouse</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background-color: #f9fafb;
+      gap: 20px;
+    }
+
+    .auth-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 1.5rem;
+      color: var(--pk-text-main);
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--pk-primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .btn-auth {
+      background-color: var(--pk-primary);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-auth:hover {
+      background-color: var(--pk-primary-dark, #1d4ed8);
+    }
+
+    .toggle-link {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .toggle-link a {
+      color: var(--pk-primary);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .input-wrapper input {
+      margin-bottom: 0;
+      padding-right: 40px; /* Space for the eye icon */
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      color: #9ca3af;
+      background: none;
+      border: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .toggle-password:hover {
+      color: var(--pk-text-main);
+    }
+    
+    .error-msg {
+      color: #dc2626;
+      font-size: 14px;
+      margin-bottom: 10px;
+      display: none;
+      text-align: left;
+    }
+
+    .success-msg {
+        color: #16a34a;
+        font-size: 14px;
+        margin-bottom: 10px;
+        display: none;
+    }
+  </style>
+</head>
+
+<body>
+  
+  <a href="index.html" style="margin-bottom: 20px;">
+    <img class="cronoMouse" src="../img/CronoMouse text-svg.png" alt="CronoMouse Logo" style="width: 200px;">
+  </a>
+
+  <!-- Login Form -->
+  <div id="loginForm" class="auth-container">
+    <h2>Iniciar Sesión</h2>
+    <div id="loginError" class="error-msg"></div>
+    <form onsubmit="handleLogin(event)">
+      <div class="input-wrapper">
+        <input type="text" id="loginUsername" placeholder="Usuario" required>
+      </div>
+      <div class="input-wrapper">
+        <input type="password" id="loginPassword" placeholder="Contraseña" required>
+        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('loginPassword', this)">
+          <!-- Open Eye Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </button>
+      </div>
+      <button type="submit" class="btn-auth" style="margin-top: 15px;">Entrar</button>
+    </form>
+    <div class="toggle-link">
+      ¿No tienes cuenta? <a onclick="toggleForms()">Regístrate aquí</a>
+    </div>
+  </div>
+
+  <!-- Register Form -->
+  <div id="registerForm" class="auth-container" style="display: none;">
+    <h2>Crear Cuenta</h2>
+    <div id="registerError" class="error-msg"></div>
+    <div id="registerSuccess" class="success-msg"></div>
+    <form onsubmit="handleRegister(event)">
+      <div class="input-wrapper">
+        <input type="text" id="regUsername" placeholder="Usuario" required>
+      </div>
+      <div class="input-wrapper">
+        <input type="password" id="regPassword" placeholder="Contraseña" required>
+        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('regPassword', this)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </button>
+      </div>
+      <div class="input-wrapper">
+        <input type="password" id="regConfirmPassword" placeholder="Confirmar contraseña" required>
+        <button type="button" class="toggle-password" onclick="togglePasswordVisibility('regConfirmPassword', this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        </button>
+      </div>
+      <button type="submit" class="btn-auth" style="margin-top: 15px;">Registrarse</button>
+    </form>
+    <div class="toggle-link">
+      ¿Ya tienes cuenta? <a onclick="toggleForms()">Inicia sesión aquí</a>
+    </div>
+  </div>
+
+  <script src="../common/auth.js"></script>
+  <script>
+    function toggleForms() {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      
+      if (loginForm.style.display === 'none') {
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+      } else {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+      }
+      
+      // Clear messages
+      document.querySelectorAll('.error-msg, .success-msg').forEach(el => el.style.display = 'none');
+    }
+  </script>
+</body>
+
+</html>
