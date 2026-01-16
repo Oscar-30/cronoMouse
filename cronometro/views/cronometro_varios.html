@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../common/style.css">
   <link rel="stylesheet" href="../styles/cronometro_varios.css">
   <title>Cronómetros Varios</title>
@@ -10,180 +14,127 @@
 
 <body>
   <a href="index.html">
-    <img class="cronoMouse" src="../img/CronoMouse text.png" width="30%">
+    <img class="cronoMouse" src="../img/CronoMouse text-svg.png" alt="CronoMouse Logo">
   </a>
   <h1>Cronómetros Varios</h1>
 
   <!-- Caja de texto para nombre del ratón -->
-  <input type="text" id="nombreRaton" placeholder="Nombre del ratón" 
-         style="margin-bottom: 20px; padding: 10px; font-size: 16px; width: 280px;">
+  <input type="text" id="nombreRaton" placeholder="Nombre del ratón">
 
   <!-- Contenedor dinámico de botones -->
   <div id="botonesZona"></div>
 
   <div class="acciones">
-    <button class="accion anadir" style="background-color: rgb(43, 0, 142);" onclick="crearBoton()">Añadir Botón</button>
-    <button class="accion" style="background-color: rgb(217, 3, 3);" onclick="detener()">Detener</button>
-    <button class="accion" style="background:#00ca03;" onclick="guardar()">Guardar</button>
-    <button class="accion" style="background:#9C27B0;" onclick="restablecer()">Restablecer</button>
+    <button class="accion btn-anadir" onclick="crearBoton()">Añadir Botón</button>
+    <button class="accion btn-detener" onclick="detener()">Detener</button>
+    <button class="accion btn-guardar" onclick="guardar()">Guardar</button>
+    <button class="accion btn-restablecer" onclick="restablecer()">Restablecer</button>
   </div>
 
   <button class="atras" onclick="location.href='index.html'">Atrás</button>
 
   <div id="guardados" style="margin-top:20px; text-align:left; font-size:16px;"></div>
 
-<script>
-  let tiempos = {};
-  let inicio = null;
-  let zonaActiva = null;
-  let intervalo = null;
-  let contadorGuardados = 1;
-  let registros = [];
-  let contadorZonas = 0;
+  <script>
+    let tiempos = {};
+    let inicio = null;
+    let zonaActiva = null;
+    let intervalo = null;
+    let contadorGuardados = 1;
+    let registros = [];
+    let contadorZonas = 0;
 
-  function crearBoton(nombre = null) {
-    contadorZonas++;
-    const id = "Z" + contadorZonas;
-    if (!nombre) nombre = "Objeto " + contadorZonas;
-    tiempos[id] = 0;
+    function crearBoton(nombre = null) {
+      contadorZonas++;
+      const id = "Z" + contadorZonas;
+      if (!nombre) nombre = "Objeto " + contadorZonas;
+      tiempos[id] = 0;
 
-    const cont = document.createElement("div");
-    cont.className = "contenedor-boton";
-    cont.id = "cont-" + id;
+      const cont = document.createElement("div");
+      cont.className = "contenedor-boton";
+      cont.id = "cont-" + id;
 
-    const btn = document.createElement("button");
-    btn.className = "zona";
-    btn.style.backgroundColor = generarColor();
-    btn.innerHTML = `
-      <img src="https://img.icons8.com/ios-filled/30/ffffff/stopwatch.png" alt="cronómetro">
-      <span class="nombreZona">${nombre}</span>
-      <span class="tiempo" id="t${id}">0:00.0</span>
-    `;
-    btn.onclick = () => cambiarZona(id);
+      // Botón Circular principal (.zona)
+      const btn = document.createElement("button");
+      btn.className = "zona"; // Hereda estilo circular de common
+      // Asignamos un color aleatorio dentro de la paleta si queremos, 
+      // o usamos una clase predefinida rotativa (a, b, c, centro...)
+      // Para variedad, usaremos un gradiente aleatorio similar a los definidos
+      const hue = Math.floor(Math.random() * 360);
+      btn.style.background = `linear-gradient(135deg, hsl(${hue}, 70%, 50%), hsl(${hue}, 80%, 40%))`;
 
-    // Botón cambiar nombre
-    const cambiarBtn = document.createElement("button");
-    cambiarBtn.className = "mini-btn cambiar";
-    cambiarBtn.innerText = "Cambiar nombre";
-    cambiarBtn.onclick = () => {
-      const nuevoNombre = prompt("Introduce un nuevo nombre:");
-      if (nuevoNombre) {
-        btn.querySelector(".nombreZona").innerText = nuevoNombre;
+      btn.innerHTML = `
+        <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
+        <span class="nombre-zona">${nombre}</span>
+        <span class="tiempo" id="t${id}">0:00.0</span>
+      `;
+      btn.onclick = () => cambiarZona(id);
+
+      // Panel de controles
+      const controlesDiv = document.createElement("div");
+      controlesDiv.className = "controles-zona";
+
+      // Botón cambiar nombre
+      const cambiarBtn = document.createElement("button");
+      cambiarBtn.className = "mini-btn cambiar";
+      cambiarBtn.innerText = "Renombrar";
+      cambiarBtn.onclick = () => {
+        const nuevoNombre = prompt("Nuevo nombre:", nombre);
+        if (nuevoNombre) {
+          btn.querySelector(".nombre-zona").innerText = nuevoNombre;
+        }
+      };
+
+      // Botón eliminar
+      const eliminarBtn = document.createElement("button");
+      eliminarBtn.className = "mini-btn eliminar";
+      eliminarBtn.innerText = "Eliminar";
+      // Mostrar siempre, pero validaremos al borrar si quedan menos de 2
+      eliminarBtn.onclick = () => eliminarBoton(id, cont);
+
+      controlesDiv.appendChild(cambiarBtn);
+      controlesDiv.appendChild(eliminarBtn);
+
+      cont.appendChild(btn);
+      cont.appendChild(controlesDiv);
+
+      document.getElementById("botonesZona").appendChild(cont);
+
+      // Actualizar visibilidad de botones eliminar
+      actualizarEliminarBtns();
+    }
+
+    function eliminarBoton(id, elemento) {
+      // Contar cuantos quedan
+      const total = document.getElementById("botonesZona").children.length;
+      if (total <= 2) {
+        alert("Debe haber al menos 2 botones.");
+        return;
       }
-    };
 
-    // Botón añadir
-    const anadirBtn = document.createElement("button");
-    anadirBtn.className = "mini-btn anadir";
-    anadirBtn.innerText = "Añadir";
-    anadirBtn.onclick = () => crearBoton();
-
-    // Botón eliminar
-    const eliminarBtn = document.createElement("button");
-    eliminarBtn.className = "mini-btn eliminar";
-    eliminarBtn.innerText = "Eliminar";
-    eliminarBtn.style.display = contadorZonas > 2 ? "inline-block" : "none";
-    eliminarBtn.onclick = () => {
       delete tiempos[id];
-      cont.remove();
-    };
-
-    cont.appendChild(btn);
-    cont.appendChild(cambiarBtn);    
-    cont.appendChild(eliminarBtn);
-
-    document.getElementById("botonesZona").appendChild(cont);
-  }
-
-  function generarColor() {
-    return `hsl(${Math.random() * 360}, 70%, 50%)`;
-  }
-
-  function cambiarZona(nuevaZona) {
-    const ahora = Date.now();
-    if (zonaActiva !== null) {
-      tiempos[zonaActiva] += (ahora - inicio);
+      elemento.remove();
+      actualizarEliminarBtns();
     }
-    zonaActiva = nuevaZona;
-    inicio = ahora;
 
-    if (!intervalo) {
-      intervalo = setInterval(actualizarPantalla, 100);
-    }
-  }
-
-  function detener() {
-    const ahora = Date.now();
-    if (zonaActiva !== null) {
-      tiempos[zonaActiva] += (ahora - inicio);
-    }
-    clearInterval(intervalo);
-    intervalo = null;
-    zonaActiva = null;
-  }
-
-  function guardar() {
-    detener();
-    let nombre = document.getElementById("nombreRaton").value.trim();
-    if (!nombre) {
-      nombre = `Guardado por defecto de ratón ${contadorGuardados}`;
-    }
-    contadorGuardados++;
-
-    let registro = { nombre };
-    for (const id in tiempos) {
-      registro[id] = tiempos[id];
-    }
-    registros.push(registro);
-    mostrarGuardados();
-  }
-
-  function mostrarGuardados() {
-    const div = document.getElementById("guardados");
-    div.innerHTML = "<h3>Guardados:</h3>";
-    registros.forEach(r => {
-      let line = `<strong>${r.nombre}</strong><br>`;
-      for (const id in r) {
-        if (id !== "nombre") {
-          line += `${id}: ${formatearTiempo(r[id])} | `;
+    function actualizarEliminarBtns() {
+      const contenedores = document.getElementById("botonesZona").children;
+      const mostrar = contenedores.length > 2;
+      // Opcional: Ocultar visualmente los botones eliminar si hay 2 o menos, 
+      // o dejarlos y que la alerta avise. El usuario pidió "minimo dos botones".
+      // Vamos a deshabilitarlos visualmente o ocultarlos
+      for (let c of contenedores) {
+        const btnElim = c.querySelector(".eliminar");
+        if (btnElim) {
+          btnElim.style.display = mostrar ? "inline-block" : "none";
         }
       }
-      div.innerHTML += line + "<br><br>";
-    });
-  }
-
-  function restablecer() {
-    detener();
-    for (const id in tiempos) {
-      tiempos[id] = 0;
-      document.getElementById("t" + id).innerText = "0:00.0";
     }
-  }
 
-  function actualizarPantalla() {
-    const ahora = Date.now();
-    let temp = { ...tiempos };
-    if (zonaActiva !== null) {
-      temp[zonaActiva] += (ahora - inicio);
-    }
-    for (const id in temp) {
-      const el = document.getElementById("t" + id);
-      if (el) el.innerText = formatearTiempo(temp[id]);
-    }
-  }
-
-  function formatearTiempo(ms) {
-    let totalDecimas = Math.floor(ms / 100);
-    let decimas = totalDecimas % 10;
-    let totalSegundos = Math.floor(totalDecimas / 10);
-    let segundos = totalSegundos % 60;
-    let minutos = Math.floor(totalSegundos / 60);
-    return `${minutos}:${segundos.toString().padStart(2, '0')}.${decimas}`;
-  }
-
-  // Crear los dos botones iniciales
-  crearBoton("Objeto A");
-  crearBoton("Objeto B");
-</script>
+    // Crear los dos botones iniciales
+    crearBoton("Objeto 1");
+    crearBoton("Objeto 2");
+  </script>
 </body>
+
 </html>

@@ -1,140 +1,347 @@
+/* =========================================
+   Sistema de Diseño Compartido (Common)
+   ========================================= */
+
+:root {
+    /* Paleta de Colores Moderna */
+    --pk-bg-page: #f3f4f6;
+    /* Gris muy claro para fondo */
+    --pk-bg-card: #ffffff;
+    /* Blanco puro para contenedores */
+
+    --pk-primary: #3b82f6;
+    /* Azul brillante estándar */
+    --pk-primary-dark: #2563eb;
+
+    --pk-text-main: #1f2937;
+    /* Gris oscuro casi negro */
+    --pk-text-muted: #6b7280;
+    /* Gris medio */
+
+    --pk-zone-a: #10b981;
+    --pk-zone-b: #3b82f6;
+    --pk-zone-c: #f59e0b;
+    --pk-zone-center: #8b5cf6;
+
+    --pk-danger: #ef4444;
+    /* Red */
+    --pk-success: #22c55e;
+    /* Green */
+    --pk-warning: #f97316;
+    /* Orange */
+
+    --pk-radius: 12px;
+    --pk-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --pk-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+
+    --pk-font: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    background-color: var(--pk-bg-page);
+    color: var(--pk-text-main);
+    font-family: var(--pk-font);
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
     min-height: 100vh;
     margin: 0;
-    padding: 20px;
-    background: white;    
+    padding: 40px 20px;
 }
 
 h1 {
-    margin-bottom: 20px;
+    font-weight: 800;
+    color: #111827;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    text-align: center;
 }
 
-.zona {
+/* Logo Global */
+.cronoMouse {
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+    transition: transform 0.2s ease;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.cronoMouse:hover {
+    transform: scale(1.02);
+}
+
+/* Inputs de texto genéricos (ej: Nombre ratón) */
+input[type="text"]#nombreRaton,
+.input-modern {
+    background: var(--pk-bg-card);
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 16px;
+    color: var(--pk-text-main);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+    width: 100%;
+    max-width: 320px;
+    display: block;
+    margin: 0 auto 30px auto;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--pk-primary);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Botones de Zona (Círculos) */
+button.zona {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 4px solid #fff;
     display: flex;
+    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    justify-content: space-between;
-    width: 300px;
-    margin: 10px;
-    padding: 15px;
-    border-radius: 10px;
-    font-size: 18px;
+    gap: 4px;
     color: white;
-    cursor: pointer;    
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s;
+    box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.3);
+    outline: none;
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    /* Importante para el tamaño final */
 }
 
-.zona img {
+button.zona:hover {
+    transform: scale(1.05) translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4);
+    z-index: 10;
+}
+
+button.zona:active {
+    transform: scale(0.95);
+}
+
+button.zona img {
     width: 24px;
     height: 24px;
-    margin-right: 10px;
+    filter: brightness(0) invert(1);
+    opacity: 0.9;
+    margin: 0 0 2px 0;
 }
 
-.tiempo {    
-    font-weight: bold;
+.nombre-zona {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+    font-weight: 700;
 }
 
-.a { background: #4CAF50; }
-.b { background: #2196F3; }
-.c { background: #FF9800; }
-.centro { background: #9C27B0; }
-
-.stop {
-    background: #F44336;
-    color: white;
-    padding: 15px;
-    margin-top: 30px;
-    font-size: 20px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    width: 300px;
+.tiempo {
+    font-size: 18px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
 }
 
-.atras {
-    background: #605f5f;
-    color: white;
-    padding: 15px;
-    margin-top: 30px;
-    font-size: 20px;
-    border: none;
-    border-radius: 10px;
-    cursor: pointer;
-    width: 300px;  
-    align-self: flex-start;  
+/* Colores Globales de Zonas */
+.zona.a,
+.objeto.a {
+    background: linear-gradient(135deg, #34d399, #059669);
+}
+
+.zona.b,
+.objeto.b {
+    background: linear-gradient(135deg, #60a5fa, #2563eb);
+}
+
+.zona.c,
+.objeto.c {
+    background: linear-gradient(135deg, #fbbf24, #d97706);
+}
+
+.zona.centro,
+.objeto.centro {
+    background: linear-gradient(135deg, #a78bfa, #7c3aed);
+}
+
+/* Contadores (Badges) */
+.contador {
+    background: white;
+    color: var(--pk-text-main);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 99px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    min-width: 24px;
+    text-align: center;
+}
+
+.contador.repeticion {
+    color: var(--pk-primary);
+    border-color: #bfdbfe;
+    background: #eff6ff;
+}
+
+
+/* Botones de Acción (Footer) */
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
 }
 
 .accion {
+    font-family: var(--pk-font);
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s;
+    color: white;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    width: 300px;
-    margin: 10px;
-    padding: 15px;
-    border-radius: 10px;
-    font-size: 18px;
+    justify-content: center;
+    min-width: 100px;
+}
+
+.accion:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.btn-detener {
+    background: var(--pk-danger);
+}
+
+.btn-detener:hover {
+    background: #dc2626;
+}
+
+.btn-guardar {
+    background: var(--pk-success);
+}
+
+.btn-guardar:hover {
+    background: #16a34a;
+}
+
+.btn-restablecer {
+    background: #8b5cf6;
+}
+
+.btn-restablecer:hover {
+    background: #7c3aed;
+}
+
+.btn-anadir {
+    background: #4f46e5;
+}
+
+.btn-anadir:hover {
+    background: #4338ca;
+}
+
+/* Botón velocidad genérico */
+.velocidad {
+    background: #f97316;
+    /* Orange */
     color: white;
-    cursor: pointer;
-    border: none;    
-}
-
-.acciones {    
-    margin-top: 20px;
-}
-#resultados {
-    margin-top: 20px;
-    font-size: 18px;
-    white-space: pre-line;
-    text-align: left;
-}  
-
-.cronoMouse {
-    margin: 20px auto;   /* margen arriba/abajo 20px y auto a los lados */
-    display: block;      /* para que auto funcione */
-    width: 40%;          /* tu tamaño */
-}
-
-
-@media (max-width: 768px) {
-body {
-  display: flex;
-  flex-direction: column; /* Apila los elementos verticalmente */  
-  width: auto;
-  height: auto;
-}
-
-.atras {
-    background: #605f5f;
-    color: white;
-    padding: 15px;
-    margin-top: 30px;
-    font-size: 20px;
     border: none;
-    border-radius: 10px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 700;
     cursor: pointer;
-    width: 300px;  
-    align-self: center;  
-}
-.cronoMouse {
-    margin: 20px auto;
-    display: block;
-    width: 80%; 
-}
+    box-shadow: 0 4px 6px rgba(249, 115, 22, 0.4);
+    transition: all 0.2s;
 }
 
-@media (max-width: 768px) and (orientation: landscape) {
+.velocidad:hover {
+    background: #ea580c;
+    transform: translateY(-1px);
+}
 
-body {
-  display: flex;
-  flex-direction: column; /* Apila los elementos verticalmente */  
-  width: 100%;
-  height: 100%;
+/* Botón Atrás */
+.atras {
+    background: transparent !important;
+    color: var(--pk-text-muted) !important;
+    border: 1px solid #d1d5db !important;
+    margin-top: 30px !important;
+    width: auto !important;
+    padding: 8px 20px !important;
+    font-size: 14px !important;
+    border-radius: 8px !important;
+    align-self: center !important;
+    box-shadow: none !important;
+    cursor: pointer;
+    font-family: var(--pk-font);
+    font-weight: 500;
 }
-.acciones {    
-    margin-top: 50px;
+
+.atras:hover {
+    background: #f3f4f6 !important;
+    border-color: #9ca3af !important;
+    color: #111 !important;
 }
+
+/* Sección de Guardados / Historial */
+#guardados {
+    max-width: 600px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+#guardados h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #e5e7eb;
+    padding-bottom: 8px;
+    color: var(--pk-text-main);
+    text-align: left;
+}
+
+#guardados>div {
+    background: white;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    text-align: left;
+}
+
+#guardados button {
+    align-self: flex-start;
+    margin-top: 4px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Responsive Genérico (si aplica a todos) */
+@media (max-width: 600px) {
+
+    /* Reducir tamaño botones zona en móvil */
+    button.zona {
+        width: 110px;
+        height: 110px;
+    }
 }

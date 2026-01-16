@@ -1,29 +1,33 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles/cronometro_caja.css">
   <link rel="stylesheet" href="../common/style.css">
   <title>Cronómetro Caja</title>
 </head>
+
 <body>
 
   <a href="index.html">
-    <img class="cronoMouse" src="../img/CronoMouse text.png" width="30%">
+    <img class="cronoMouse" src="../img/CronoMouse text-svg.png" alt="CronoMouse Logo">
   </a>
   <h1>Cronómetro Caja</h1>
 
   <!-- Caja de texto para nombre del ratón -->
-  <input type="text" id="nombreRaton" placeholder="Nombre del ratón" 
-         style="margin-bottom: 20px; padding: 10px; font-size: 16px; width: 280px;">
+  <input type="text" id="nombreRaton" placeholder="Nombre del ratón">
 
   <!-- Exterior -->
   <div class="fila-zona">
     <span id="contadorEntradasExterior" class="contador">0</span>
     <button class="zona a" onclick="cambiarZona('A')">
-      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
-      Exterior caja 
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
+      Exterior caja
       <span class="tiempo" id="tA">0:00.0</span>
     </button>
     <button class="velocidad" onclick="cambiarVelocidad()">
@@ -35,19 +39,19 @@
   <div class="fila-zona">
     <span id="contadorEntradas" class="contador">0</span>
     <button class="zona b" onclick="cambiarZona('B')">
-      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro"> 
+      <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
       Interior caja
       <span class="tiempo" id="tB">0:00.0</span>
-    </button>    
-      <button class="velocidad" onclick="cambiarVelocidad()">
-        X2
-      </button>    
+    </button>
+    <button class="velocidad" onclick="cambiarVelocidad()">
+      X2
+    </button>
   </div>
 
   <div class="acciones">
-    <button class="accion" style="background-color: rgb(217, 3, 3);" onclick="detener()">Detener</button>
-    <button class="accion" style="background:#00ca03;" onclick="guardar()">Guardar</button>
-    <button class="accion" style="background:#9C27B0;" onclick="restablecer()">Restablecer</button>
+    <button class="accion btn-detener" onclick="detener()">Detener</button>
+    <button class="accion btn-guardar" onclick="guardar()">Guardar</button>
+    <button class="accion btn-restablecer" onclick="restablecer()">Restablecer</button>
   </div>
 
   <button class="atras" onclick="location.href='index.html'">Atrás</button>
@@ -129,7 +133,7 @@
       let registro = {
         nombre: nombre,
         A: tiempos.A,
-        B: tiempos.B,        
+        B: tiempos.B,
       };
       registros.push(registro);
     }
@@ -229,7 +233,7 @@
 
 <!-- Para una futura leyenda desplegable -->
 
-  <!-- <div class="info">
+<!-- <div class="info">
     <p><strong>Instrucciones:</strong></p>
     <ul>
       <li>Usa los botones "Exterior caja" e "Interior caja" para cambiar de zona.</li>

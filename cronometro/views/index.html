@@ -1,17 +1,61 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">  
-  <link rel="stylesheet" href="../styles/index.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../common/style.css">
+  <!-- <link rel="stylesheet" href="../styles/index.css"> -->
   <title>CronoMouse</title>
+  <style>
+    /* Estilos específicos para el menú */
+    body {
+      justify-content: center;
+      /* Centrar verticalmente también si se quiere */
+      gap: 20px;
+    }
+
+    .btn {
+      font-family: var(--pk-font);
+      background: white;
+      color: var(--pk-text-main);
+      border: 1px solid #e5e7eb;
+      padding: 16px 24px;
+      border-radius: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      width: 100%;
+      max-width: 300px;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: all 0.2s;
+    }
+
+    .btn:hover {
+      border-color: var(--pk-primary);
+      color: var(--pk-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+  </style>
 </head>
+
 <body>
-  <!-- <h1>CronoMouse</h1> -->  
-  <img class="cronoMouse"  src="../img/CronoMouse text.png" width="30%" style="margin-bottom: 20px;">
+  <!-- <h1>CronoMouse</h1> -->
+  <img class="cronoMouse" src="../img/CronoMouse text-svg.png" alt="CronoMouse Logo" style="margin-bottom: 20px;">
+  
+  <div id="auth-status" style="display: flex; flex-direction: column; align-items: center; width: 100%;">
+    <!-- Se llenará dinámicamente con JS -->
+  </div>
+
+  <script src="../common/auth.js"></script>
   <button class="btn" onclick="location.href='cronometro_caja.html'">Cronómetro Caja</button>
   <button class="btn" onclick="location.href='cronometro_y.html'">Cronómetro Laberinto Y</button>
   <button class="btn" onclick="location.href='cronometro_objetos.html'">Cronómetro Objetos</button>
-  <button class="btn" onclick="location.href='cronometro_varios.html'">Cronómetros Varios</button>  
+  <button class="btn" onclick="location.href='cronometro_varios.html'">Cronómetros Varios</button>
 </body>
+
 </html>
