@@ -21,6 +21,38 @@
   <!-- Caja de texto para nombre del ratón -->
   <input type="text" id="nombreRaton" placeholder="Nombre del ratón">
 
+  <div class="prueba">
+    <div class="prueba-inputs">
+      <div class="stepper">
+        <span class="stepper-label">Min</span>
+        <div class="stepper-box">
+          <input id="minutosPrueba" type="text" inputmode="numeric" pattern="[0-9]*" value="05" />
+          <div class="stepper-btns">
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('min', 1)">▲</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('min', -1)">▼</button>
+          </div>
+        </div>
+      </div>
+      <span class="sep">:</span>
+      <div class="stepper">
+        <span class="stepper-label">Seg</span>
+        <div class="stepper-box">
+          <input id="segundosPrueba" type="text" inputmode="numeric" pattern="[0-9]*" value="00" />
+          <div class="stepper-btns">
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('seg', 1)">▲</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('seg', -1)">▼</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-iniciar" onclick="TimerPrueba.iniciar()">Iniciar</button>
+    </div>
+
+    <div class="prueba-display">
+      Tiempo prueba: <span id="tiempoPrueba">05:00</span>
+    </div>
+  </div>
+
   <!-- Contenedor dinámico de botones -->
   <div id="botonesZona"></div>
 
@@ -35,6 +67,7 @@
 
   <div id="guardados" style="margin-top:20px; text-align:left; font-size:16px;"></div>
 
+  <script src="../common/timer_prueba.js"></script>
   <script>
     let tiempos = {};
     let inicio = null;
@@ -134,6 +167,122 @@
     // Crear los dos botones iniciales
     crearBoton("Objeto 1");
     crearBoton("Objeto 2");
+
+    function cambiarZona(nuevaZona) {
+      if (!TimerPrueba.enMarcha && TimerPrueba.tiempoRestanteMs() === TimerPrueba.duracionMs) {
+        alert("Primero inicia el temporizador de la prueba.");
+        return;
+      }
+      if (TimerPrueba.tiempoRestanteMs() === 0) return;
+
+      const ahora = Date.now();
+      if (zonaActiva !== null) {
+        tiempos[zonaActiva] += (ahora - inicio);
+      }
+      zonaActiva = nuevaZona;
+      inicio = ahora;
+
+      if (!intervalo) {
+        intervalo = setInterval(actualizarPantalla, 100);
+      }
+    }
+
+    function detener() {
+      const ahora = Date.now();
+      if (zonaActiva !== null) {
+        tiempos[zonaActiva] += (ahora - inicio);
+      }
+      clearInterval(intervalo);
+      intervalo = null;
+      zonaActiva = null;
+    }
+
+    function actualizarPantalla() {
+      const ahora = Date.now();
+      let temp = { ...tiempos };
+
+      if (zonaActiva !== null) {
+        temp[zonaActiva] += (ahora - inicio);
+      }
+
+      for (let id in temp) {
+        const el = document.getElementById("t" + id);
+        if (el) {
+          el.innerText = formatearTiempo(temp[id]);
+        }
+      }
+    }
+
+    function formatearTiempo(ms) {
+      let totalDecimas = Math.floor(ms / 100);
+      let decimas = totalDecimas % 10;
+      let totalSegundos = Math.floor(totalDecimas / 10);
+      let segundos = totalSegundos % 60;
+      let minutos = Math.floor(totalSegundos / 60);
+      return `${minutos}:${segundos.toString().padStart(2, '0')}.${decimas}`;
+    }
+
+    function restablecer() {
+      detener();
+      for (let id in tiempos) {
+        tiempos[id] = 0;
+        const el = document.getElementById("t" + id);
+        if (el) el.innerText = "0:00.0";
+      }
+      TimerPrueba.restablecer();
+    }
+
+    function guardar() {
+      detener();
+      let nombre = document.getElementById("nombreRaton").value.trim();
+      if (!nombre) {
+        nombre = `Guardado por defecto de ratón ${contadorGuardados}`;
+      }
+      contadorGuardados++;
+
+      let existente = registros.find(r => r.nombre === nombre);
+
+      if (existente) {
+        for (let id in tiempos) {
+          existente[id] = (existente[id] || 0) + tiempos[id];
+        }
+      } else {
+        let registro = { nombre: nombre };
+        for (let id in tiempos) {
+          registro[id] = tiempos[id];
+        }
+        registros.push(registro);
+      }
+
+      mostrarGuardados();
+    }
+
+    function mostrarGuardados() {
+      const div = document.getElementById("guardados");
+      div.innerHTML = "<h3>Guardados:</h3>";
+      registros.forEach((r, index) => {
+        let textoTiempos = "";
+        for (let key in r) {
+          if (key !== "nombre") {
+            const num = key.replace("Z", "");
+            textoTiempos += `Objeto ${num}: ${formatearTiempo(r[key])} | `;
+          }
+        }
+        div.innerHTML += `
+          <div style="margin-bottom:10px;">
+            <strong>${r.nombre}</strong><br>
+            ${textoTiempos.slice(0, -3)}
+            <button onclick="eliminar(${index})" 
+                    style="margin-left:10px; background:#d32f2f; color:white; border:none; padding:3px 6px; border-radius:4px; cursor:pointer;">X</button>
+          </div>
+        `;
+      });
+    }
+
+    function eliminar(index) {
+      registros.splice(index, 1);
+      mostrarGuardados();
+    }
   </script>
 </body>
 

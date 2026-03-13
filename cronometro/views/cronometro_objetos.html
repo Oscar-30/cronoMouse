@@ -21,6 +21,38 @@
   <!-- Caja de texto para nombre del ratón -->
   <input type="text" id="nombreRaton" placeholder="Nombre del ratón">
 
+  <div class="prueba">
+    <div class="prueba-inputs">
+      <div class="stepper">
+        <span class="stepper-label">Min</span>
+        <div class="stepper-box">
+          <input id="minutosPrueba" type="text" inputmode="numeric" pattern="[0-9]*" value="05" />
+          <div class="stepper-btns">
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('min', 1)">▲</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('min', -1)">▼</button>
+          </div>
+        </div>
+      </div>
+      <span class="sep">:</span>
+      <div class="stepper">
+        <span class="stepper-label">Seg</span>
+        <div class="stepper-box">
+          <input id="segundosPrueba" type="text" inputmode="numeric" pattern="[0-9]*" value="00" />
+          <div class="stepper-btns">
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('seg', 1)">▲</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('seg', -1)">▼</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-iniciar" onclick="TimerPrueba.iniciar()">Iniciar</button>
+    </div>
+
+    <div class="prueba-display">
+      Tiempo prueba: <span id="tiempoPrueba">05:00</span>
+    </div>
+  </div>
+
   <div class="botones-principales">
     <button class="objeto zona a" onclick="cambiarZona('A')">
       <img src="https://img.icons8.com/ios-filled/50/ffffff/stopwatch.png" alt="cronómetro">
@@ -52,6 +84,7 @@
 
   <div id="guardados" style="margin-top:20px; text-align:left; font-size:16px;"></div>
 
+  <script src="../common/timer_prueba.js"></script>
   <script>
     let tiempos = { A: 0, B: 0 };
     let inicio = null;
@@ -61,6 +94,12 @@
     let registros = [];
 
     function cambiarZona(nuevaZona) {
+      if (!TimerPrueba.enMarcha && TimerPrueba.tiempoRestanteMs() === TimerPrueba.duracionMs) {
+        alert("Primero inicia el temporizador de la prueba.");
+        return;
+      }
+      if (TimerPrueba.tiempoRestanteMs() === 0) return;
+
       const ahora = Date.now();
       if (zonaActiva !== null) {
         tiempos[zonaActiva] += (ahora - inicio);
@@ -138,6 +177,8 @@
       tiempos = { A: 0, B: 0 };
       document.getElementById("tA").innerText = "0:00.0";
       document.getElementById("tB").innerText = "0:00.0";
+
+      TimerPrueba.restablecer();
     }
 
     function actualizarPantalla() {

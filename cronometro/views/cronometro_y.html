@@ -28,8 +28,8 @@
         <div class="stepper-box">
           <input id="minutosPrueba" type="text" inputmode="numeric" pattern="[0-9]*" value="05" />
           <div class="stepper-btns">
-            <button type="button" class="stepper-btn" onclick="stepPrueba('min', 1)">▲</button>
-            <button type="button" class="stepper-btn" onclick="stepPrueba('min', -1)">▼</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('min', 1)">▲</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('min', -1)">▼</button>
           </div>
         </div>
       </div>
@@ -39,13 +39,13 @@
         <div class="stepper-box">
           <input id="segundosPrueba" type="text" inputmode="numeric" pattern="[0-9]*" value="00" />
           <div class="stepper-btns">
-            <button type="button" class="stepper-btn" onclick="stepPrueba('seg', 1)">▲</button>
-            <button type="button" class="stepper-btn" onclick="stepPrueba('seg', -1)">▼</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('seg', 1)">▲</button>
+            <button type="button" class="stepper-btn" onclick="TimerPrueba.step('seg', -1)">▼</button>
           </div>
         </div>
       </div>
 
-      <button class="btn-iniciar" onclick="iniciarPrueba()">Iniciar</button>
+      <button class="btn-iniciar" onclick="TimerPrueba.iniciar()">Iniciar</button>
     </div>
 
     <div class="prueba-display">
@@ -110,6 +110,7 @@
 
   <div id="guardados" style="margin-top:20px; text-align:left; font-size:16px;"></div>
 
+  <script src="../common/timer_prueba.js"></script>
   <script>
     // =========================
     // Estado cronómetros (Y)
@@ -137,118 +138,17 @@
     let factorVelocidad = 1;
 
     // =========================
-    // Temporizador de prueba
-    // =========================
-    let pruebaEnMarcha = false;
-    let pruebaInicioMs = null;
-    let pruebaDuracionMs = 0;
-    let pruebaIntervalo = null;
-
-    let pruebaMinInicial = 0;
-    let pruebaSegInicial = 0;
-
-    function clamp(n, min, max) {
-      return Math.max(min, Math.min(max, n));
-    }
-
-    function leerDuracionDesdeInputs() {
-      const minEl = document.getElementById("minutosPrueba");
-      const segEl = document.getElementById("segundosPrueba");
-
-      let min = parseInt((minEl.value || "0").replace(/\D/g, ""), 10);
-      let seg = parseInt((segEl.value || "0").replace(/\D/g, ""), 10);
-
-      if (Number.isNaN(min)) min = 0;
-      if (Number.isNaN(seg)) seg = 0;
-
-      min = clamp(min, 0, 60);
-      seg = clamp(seg, 0, 59);
-
-      // ✅ siempre 2 dígitos en el input
-      minEl.value = String(min).padStart(2, "0");
-      segEl.value = String(seg).padStart(2, "0");
-
-      return { min, seg, totalMs: (min * 60 + seg) * 1000 };
-    }
-
-
-    function formatearMMSS(ms) {
-      const totalSec = Math.max(0, Math.ceil(ms / 1000)); // ceil para que no “salte” raro
-      const m = Math.floor(totalSec / 60);
-      const s = totalSec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function tiempoRestantePruebaMs() {
-      // Si no está en marcha, mostramos el valor cargado (sin contar)
-      if (!pruebaEnMarcha || pruebaInicioMs === null) return pruebaDuracionMs;
-
-      const transcurrido = Date.now() - pruebaInicioMs;
-      return Math.max(0, pruebaDuracionMs - transcurrido);
-    }
-
-    function actualizarDisplayPrueba() {
-      document.getElementById("tiempoPrueba").innerText = formatearMMSS(tiempoRestantePruebaMs());
-    }
-
-    function iniciarPrueba() {
-      // Guardamos como inicial lo que haya en inputs
-      const data = leerDuracionDesdeInputs();
-
-      pruebaMinInicial = data.min;
-      pruebaSegInicial = data.seg;
-      pruebaDuracionMs = data.totalMs;
-
-      if (pruebaDuracionMs <= 0) {
-        alert("Pon un tiempo mayor que 0.");
-        return;
-      }
-
-      // Arrancar prueba
-      pruebaEnMarcha = true;
-      pruebaInicioMs = Date.now();
-
-      // Intervalo UI
-      if (pruebaIntervalo) clearInterval(pruebaIntervalo);
-      pruebaIntervalo = setInterval(() => {
-        actualizarDisplayPrueba();
-
-        // Si llega a 0: fin de prueba
-        if (tiempoRestantePruebaMs() === 0) {
-          clearInterval(pruebaIntervalo);
-          pruebaIntervalo = null;
-          pruebaEnMarcha = false;
-
-          // Parar cronómetros al acabar
-          detener();
-          alert("¡Fin de la prueba!");
-        }
-      }, 200);
-
-      actualizarDisplayPrueba();
-    }
-
-    // Inicializar display (después de declarar funciones)
-    window.addEventListener("DOMContentLoaded", () => {
-      const data = leerDuracionDesdeInputs();
-      pruebaMinInicial = data.min;
-      pruebaSegInicial = data.seg;
-      pruebaDuracionMs = data.totalMs;
-      actualizarDisplayPrueba();
-    });
-
-    // =========================
     // Lógica cronómetros
     // =========================
     function cambiarZona(nuevaZona) {
       // La prueba solo empieza con el botón "Iniciar"
-      if (!pruebaEnMarcha) {
+      if (!TimerPrueba.enMarcha && TimerPrueba.tiempoRestanteMs() === TimerPrueba.duracionMs) {
         alert("Primero inicia el temporizador de la prueba.");
         return;
       }
 
       // Si ya terminó, no dejar reanudar
-      if (tiempoRestantePruebaMs() === 0) return;
+      if (TimerPrueba.tiempoRestanteMs() === 0) return;
 
       const ahora = Date.now();
 
@@ -439,36 +339,8 @@
       factorVelocidad = 1;
       document.querySelectorAll(".velocidad").forEach(btn => btn.innerText = "X2");
 
-      // ✅ Reset prueba: vuelve al valor inicial y NO inicia
-      if (pruebaIntervalo) clearInterval(pruebaIntervalo);
-      pruebaIntervalo = null;
-      pruebaEnMarcha = false;
-      pruebaInicioMs = null;
-
-      document.getElementById("minutosPrueba").value = pruebaMinInicial;
-      document.getElementById("segundosPrueba").value = pruebaSegInicial;
-      pruebaDuracionMs = (pruebaMinInicial * 60 + pruebaSegInicial) * 1000;
-
-      actualizarDisplayPrueba();
-    }
-
-    function stepPrueba(tipo, delta) {
-      const minEl = document.getElementById("minutosPrueba");
-      const segEl = document.getElementById("segundosPrueba");
-
-      // aseguro formato/clamp antes
-      const data = leerDuracionDesdeInputs();
-      let min = data.min;
-      let seg = data.seg;
-
-      if (tipo === "min") min += delta;
-      if (tipo === "seg") seg += delta;
-
-      min = clamp(min, 0, 60);
-      seg = clamp(seg, 0, 59);
-
-      minEl.value = String(min).padStart(2, "0");
-      segEl.value = String(seg).padStart(2, "0");
+      // Reset prueba
+      TimerPrueba.restablecer();
     }
 
   </script>
